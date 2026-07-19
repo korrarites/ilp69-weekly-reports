@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ILP69 · รายงานประจำสัปดาห์ (เก็บในเครื่อง)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+  :root{
+    --paper:#FBFAF6;--paper-2:#F4F2EA;--ink:#15302B;--ink-soft:#3C544D;--muted:#6B7C76;
+    --line:#E4E1D6;--line-strong:#D4D0C2;--green:#0E6E5C;--green-deep:#0A5547;--green-tint:#E6F1ED;
+    --amber:#E0942B;--amber-tint:#FBEFD9;--red:#C0392B;--red-deep:#A5322A;--red-tint:#FBE7E4;--red-line:#E7B4AD;
+    --shadow:0 1px 2px rgba(21,48,43,.05), 0 8px 24px -12px rgba(21,48,43,.18);
+    --shadow-lg:0 24px 60px -24px rgba(21,48,43,.35);--radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(1200px 500px at 100% -10%, #EAF2EE 0%, transparent 60%),
+      radial-gradient(900px 400px at -10% 0%, #FBEFD9 0%, transparent 55%),var(--paper);
+    color:var(--ink);font-family:"IBM Plex Sans Thai", system-ui, sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;}
+  h1,h2,h3{font-family:"Bai Jamjuree","IBM Plex Sans Thai",sans-serif;}
+  button{font-family:inherit;cursor:pointer}
+  input,select,textarea{font-family:inherit}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:40;backdrop-filter:saturate(1.2) blur(8px);background:rgba(251,250,246,.85);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;gap:14px;padding:12px 20px;max-width:1180px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .mark{width:42px;height:42px;border-radius:12px;flex:0 0 auto;background:linear-gradient(145deg,var(--green),var(--green-deep));color:#fff;display:grid;place-items:center;font-family:"Bai Jamjuree";font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.25), var(--shadow)}
+  .mark small{font-size:9px;letter-spacing:.12em;opacity:.85;display:block;line-height:1;margin-top:2px;font-weight:600}
+  .mark b{font-size:16px;line-height:1}
+  .brand-txt h1{font-size:17px;margin:0;letter-spacing:-.01em}
+  .brand-txt p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+  .status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);white-space:nowrap}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-tint)}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .tabs{display:flex;gap:4px;padding:12px 20px 0;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+  .tab{border:1px solid transparent;background:transparent;color:var(--ink-soft);padding:9px 16px;border-radius:11px 11px 0 0;font-weight:600;font-size:14px;display:flex;gap:7px;align-items:center}
+  .tab .pill{background:var(--paper-2);color:var(--ink-soft);border-radius:999px;font-size:11px;padding:1px 8px;font-weight:600}
+  .tab[aria-selected="true"]{background:#fff;border-color:var(--line);border-bottom-color:#fff;color:var(--ink)}
+  .tab[aria-selected="true"] .pill{background:var(--green-tint);color:var(--green-deep)}
+  .tabsep{height:1px;background:var(--line);margin-top:-1px}
+  .page{padding:22px 0 90px}
+
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green-deep);font-weight:700;font-family:"Bai Jamjuree"}
+  .btn{border:1px solid var(--line-strong);background:#fff;color:var(--ink);padding:9px 15px;border-radius:11px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:.15s;box-shadow:var(--shadow)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn-sm{padding:7px 12px;font-size:13px;border-radius:10px}
+  .btn-primary{background:linear-gradient(145deg,var(--green),var(--green-deep));border-color:var(--green-deep);color:#fff}
+  .btn-amber{background:linear-gradient(145deg,#EDA63E,var(--amber));border-color:#C97F1E;color:#3a2607}
+  .btn-danger{background:#fff;border-color:var(--red-line);color:var(--red-deep)}
+  .btn-danger:hover{background:var(--red-tint)}
+  .btn-ghost{background:transparent;box-shadow:none;border-color:transparent;color:var(--green-deep);padding:8px 10px}
+  .btn-ghost:hover{background:var(--green-tint)}
+
+  .layout{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+  .side{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;position:sticky;top:74px}
+  .side h3{margin:2px 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .rlist{display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;margin:0 -4px 10px;padding:0 4px}
+  .ritem{border:1px solid var(--line);border-radius:11px;padding:9px 11px;cursor:pointer;background:#fff;transition:.12s;display:flex;flex-direction:column;gap:2px}
+  .ritem:hover{border-color:var(--line-strong);background:var(--paper-2)}
+  .ritem.sel{border-color:var(--green);background:var(--green-tint);box-shadow:inset 0 0 0 1px var(--green)}
+  .ritem .t{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ritem .s{font-size:11.5px;color:var(--muted)}
+  .empty{font-size:13px;color:var(--muted);padding:14px 6px;text-align:center;line-height:1.6}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+  .panel-h{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+  .panel-h h2{font-size:20px;margin:0;letter-spacing:-.01em}
+  .panel-h p{margin:3px 0 0;color:var(--muted);font-size:13px}
+  .panel-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+  .field label .en{color:var(--muted);font-weight:400}
+  .inp,.sel,.ta{width:100%;border:1px solid var(--line-strong);background:#fff;border-radius:10px;padding:9px 11px;font-size:14px;color:var(--ink);transition:.15s}
+  .inp:focus,.sel:focus,.ta:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-tint)}
+  .ta{min-height:56px;resize:vertical;line-height:1.5}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .grid-head{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+  .sub-h{font-family:"Bai Jamjuree";font-weight:700;font-size:14px;margin:18px 0 10px;color:var(--green-deep);display:flex;align-items:center;gap:8px}
+  .divider{height:1px;background:var(--line);margin:20px 0}
+
+  .inauth-box{border:1.5px solid var(--line-strong);border-radius:12px;padding:12px 14px;margin-top:8px;background:var(--paper)}
+  .inauth-box .lead{font-weight:700;font-size:13px;margin-bottom:8px}
+  .inauth-box .lead .en{color:var(--muted);font-weight:400}
+
+  /* dynamic row tables */
+  .rowtbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  .rowtbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:4px 6px}
+  .rowtbl td{padding:3px 6px;vertical-align:middle}
+  .rowtbl .inp,.rowtbl .sel{padding:7px 9px;font-size:13px}
+  .rowtbl .num{width:34px;text-align:center;color:var(--muted);font-weight:600}
+  .delrow{border:1px solid var(--line);background:#fff;color:var(--red-deep);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;padding:0}
+  .delrow:hover{background:var(--red-tint);border-color:var(--red-line)}
+  .addrow{margin-top:8px}
+  .stat-strip{display:flex;flex-wrap:wrap;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;margin-top:6px}
+  .stat-strip b{font-family:"Bai Jamjuree"}
+
+  .saveflag{font-size:12px;color:var(--green-deep);font-weight:600;opacity:0;transition:opacity .3s}
+  .saveflag.show{opacity:1}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:120;display:flex;align-items:center;gap:8px}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ===== REPORT OVERLAY ===== */
+  .scrim{position:fixed;inset:0;background:rgba(21,48,43,.42);backdrop-filter:blur(3px);z-index:60;display:grid;place-items:start center;padding:34px 16px;overflow:auto}
+  .modal{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);width:100%;overflow:hidden}
+  .modal-h{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;background:#fff}
+  .modal-h h3{margin:0;font-size:17px}
+  .modal-h p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  .modal-b{padding:20px}
+  .modal-f{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;background:#fff;flex-wrap:wrap}
+  .xbtn{margin-left:auto;border:1px solid var(--line);background:#fff;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--ink-soft)}
+  .xbtn:hover{background:var(--paper-2)}
+
+  /* weekly review printed report */
+  .rpt-wrap{background:#e9e7df;padding:18px;overflow:auto;border-radius:10px}
+  .rpt{background:#fff;color:#111;font-family:"IBM Plex Sans Thai",sans-serif;margin:0 auto;padding:20px 24px;font-size:12.5px;line-height:1.5}
+  .rpt .ink{color:#16389e;font-weight:600;white-space:pre-wrap}
+  .rpt .corner{text-align:right;font-size:10px;color:#666}
+  .rrow{display:flex;flex-wrap:wrap;gap:3px 16px;margin:4px 0;align-items:flex-end}
+  .rrow>span{display:inline-flex;align-items:flex-end;gap:5px}
+  .wk-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid #111}
+  .wk-col{border-right:1.5px solid #111}.wk-col:last-child{border-right:none}
+  .wk-colh{background:#f0f0f0;font-weight:700;text-align:center;padding:5px;border-bottom:1.5px solid #111;font-size:12.5px}
+  .wk-q{border-bottom:1px solid #111;padding:6px 8px;min-height:46px}
+  .wk-q .ql{font-size:11px;color:#222;font-weight:600;margin-bottom:3px}
+  .wk-q .qa{color:#16389e;font-weight:600;font-size:12px;white-space:pre-wrap;min-height:14px}
+
+  /* progress results printed report */
+  .pg{background:#fff;color:#111;padding:14px 16px;font-family:'IBM Plex Sans Thai',"Bai Jamjuree",sans-serif;font-size:12px;line-height:1.3;margin:0 auto}
+  .pg .ink{color:#16389e;font-weight:600}
+  .pgtbl{border-collapse:collapse;width:100%;font-size:11px}
+  .pgtbl th,.pgtbl td{border:1px solid #111;padding:2px 5px;height:20px;vertical-align:middle}
+  .pgtbl th{background:#f2f2f2;font-weight:700;text-align:center;font-size:10.5px}
+  .pg .src td{text-align:center;width:24px}
+  .pg .tot{font-weight:700;background:#fafafa}
+
+  @media print{
+    @page{size:A4 landscape;margin:8mm}
+    body{background:#fff!important}
+    body *{visibility:hidden!important}
+    #printroot, #printroot *{visibility:visible!important}
+    #printroot{position:absolute;left:0;top:0;width:100%}
+    .scrim{position:static!important;background:none!important;padding:0!important;display:block!important;overflow:visible!important}
+    .modal{box-shadow:none!important;border:none!important;max-width:none!important;background:#fff!important}
+    .modal-h,.modal-f{display:none!important}
+    .rpt-wrap{background:none!important;padding:0!important}
+  }
+
+  @media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}}
+  @media (max-width:640px){.two,.three,.grid-head{grid-template-columns:1fr}.brand-txt p{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="mark"><b>ILP</b><small>69</small></div>
+      <div class="brand-txt">
+        <h1>รายงานประจำสัปดาห์</h1>
+        <p>ทบทวน + ผลลัพธ์ · กรอกแล้วสร้างรายงานได้เอง</p>
+      </div>
+    </div>
+    <div class="status"><span class="dot"></span> เก็บในเครื่องนี้ (localStorage) · ไม่มีเซิร์ฟเวอร์</div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" data-tab="weekly" aria-selected="true">📋 รายงานทบทวนประจำสัปดาห์ <span class="pill" id="pill-weekly">0</span></button>
+  <button class="tab" role="tab" data-tab="progress" aria-selected="false">🏆 รายงานผลลัพธ์ประจำสัปดาห์ <span class="pill" id="pill-progress">0</span></button>
+</nav>
+<div class="tabsep"></div>
+
+<main class="wrap page">
+  <div class="layout">
+    <aside class="side">
+      <h3 id="side-title">รายการรายงาน</h3>
+      <div class="rlist" id="rlist"></div>
+      <button class="btn btn-primary btn-sm" id="btn-new" style="width:100%;justify-content:center">＋ สร้างรายงานใหม่</button>
+      <div class="divider" style="margin:14px 0"></div>
+      <button class="btn btn-danger btn-sm" id="btn-clear" style="width:100%;justify-content:center">🗑 ล้างข้อมูลทั้งหมด</button>
+      <p class="empty" style="padding:8px 4px 0;text-align:left">ข้อมูลทั้งหมดถูกเก็บไว้เฉพาะบนเครื่อง/เบราว์เซอร์นี้ จนกว่าจะกด “ล้างข้อมูลทั้งหมด” หรือล้างแคชเบราว์เซอร์เอง</p>
+    </aside>
+
+    <section id="editor"></section>
+  </div>
+</main>
+
+<div id="overlay"></div>
+<div id="printroot" style="position:fixed;left:-99999px;top:0"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   ILP69 — รายงานประจำสัปดาห์ (standalone, localStorage only)
+   ============================================================ */
+"use strict";
+
+/* ---------- question definitions (from ILP69 Assist Board) ---------- */
+const WK_PAST = [
+  {k:"forward",   en:"How did you forward your game this week?",                          th:"คุณได้นำเกมของคุณไปข้างหน้าอย่างไรบ้างในสัปดาห์ที่ผ่านมา?"},
+  {k:"leader",    en:"Have you been managing the existence of yourself as a leader?",     th:"คุณได้จัดการการเป็นของคุณในฐานะผู้นำหรือไม่?"},
+  {k:"stopped",   en:"Where were you stopped?",                                            th:"ที่ไหนที่คุณถูกหยุดยั้ง?"},
+  {k:"integrity", en:"What out of integrity were you present to?",                         th:"คุณสัมผัสถึงอะไรบ้างที่คุณไม่มีอินเทกริตี้?"},
+  {k:"cleanup",   en:"How did you clean up?",                                              th:"คุณได้จัดการสะสางมันอย่างไร?"},
+];
+const WK_INAUTH = {
+  lead:{k:"inauth", en:"What inauthenticity did you distinguish?", th:"คุณแยกแยะเห็นความไม่เป็นเนื้อแท้อะไรของคุณบ้าง?"},
+  subs:[
+    {k:"pretending",  en:"I've been pretending that",  th:"ที่ผ่านมาฉันแกล้งทำเป็นว่า"},
+    {k:"infact",      en:"When in fact",               th:"ที่จริงแล้ว"},
+    {k:"impact",      en:"The impact of that inauthentic way of being and acting is", th:"ผลกระทบจากวิธีการเป็นและวิธีการลงมือทำที่ไม่เป็นเนื้อแท้อันนั้น คือ"},
+    {k:"missing",     en:"The whole time I've been being and acting this way, what's been missing is any sense of", th:"ตลอดเวลาที่ผ่านมา ที่ฉันมีการเป็นและการลงมือทำแบบนี้ สิ่งที่ขาดหายไปคือความรู้สึกสัมผัสของ"},
+    {k:"possibility", en:"Standing there, the possibility I am inventing for myself and my life is the possibility of", th:"ยืนอยู่ตรงนั้น ความเป็นไปได้ที่ฉันสร้างขึ้นสำหรับตัวฉันและชีวิตของฉัน คือความเป็นไปได้ของการเป็น"},
+  ]
+};
+const WK_AHEAD = [
+  {k:"actions",    en:"What actions do you see would forward your game?", th:"คุณเห็นว่าการกระทำอะไรจะนำเกมของคุณไปข้างหน้า?"},
+  {k:"comm",       en:"When are you promising to be in communication with your ILP Coach? What's time?", th:"คุณสัญญาจะสื่อสารกับโค้ชไอแอลพีของคุณเมื่อไหร่? เวลาเท่าไหร่?"},
+  {k:"community",  en:"What community do you want to impact this week?", th:"ชุมชนใดที่คุณต้องการส่งผลกระทบในสัปดาห์นี้?"},
+  {k:"organise",   en:"When will you organise an introduction for this community? Proposed date", th:"คุณจะจัดการแนะนำแลนด์มาร์คฟอรั่มสำหรับชุมชนนี้เมื่อไหร่? (วันที่เสนอ)"},
+  {k:"ask",        en:"Who will you ask to an introduction this week?", th:"คุณจะเชิญใครมาฟังการแนะนำแลนด์มาร์คฟอรั่มในสัปดาห์นี้?"},
+  {k:"register",   en:"Who will you register into the Landmark Forum this week?", th:"คุณจะลงทะเบียนใครเข้าแลนด์มาร์คฟอรั่มในสัปดาห์นี้?"},
+  {k:"difference", en:"What difference will you have?", th:"มันสร้างความแตกต่างอย่างไรกับคุณบ้าง?"},
+  {k:"ack",        en:"What do you want to be acknowledged for?", th:"คุณต้องการได้รับคำชื่นชมอะไรบ้าง?"},
+];
+const WK_HEAD = [
+  {k:"no_id",label:"NO เลขที่"},{k:"cohort",label:"รุ่น"},{k:"il_coach",label:"IL Coach"},
+  {k:"staff_coach",label:"Staff Coach"},{k:"nickname",label:"ชื่อเล่น"},{k:"name",label:"ชื่อจริง"},
+];
+const PROG_HEAD = [
+  {k:"no_id",label:"NO เลขที่"},{k:"cohort",label:"รุ่น"},{k:"il_coach",label:"IL COACH โค้ชไอแอล"},
+  {k:"staff_coach",label:"STAFF COACH โค้ชสตาฟ"},{k:"nickname",label:"NICKNAME ชื่อเล่น"},{k:"name",label:"NAME ชื่อ"},
+];
+/* registration source columns (exactly as original) */
+const SC = ["HI","CI","Per C/O","CWC","ES (Per)","ES (Oth)"];
+/* guest source options */
+const GUEST_SRC = ["HI","CI","ES","Per C/O"];
+
+/* ---------- helpers ---------- */
+function esc(s){ return (s==null?"":String(s)).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function uid(){ return "r"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function nowISO(){ return new Date().toISOString(); }
+function fmtDate(s){ if(!s) return null; const d=new Date(s+"T00:00:00"); if(isNaN(d)) return null;
+  return { day:d.getDate(), mo:new Intl.DateTimeFormat("th-TH",{month:"short"}).format(d) }; }
+function wkRange(ws, we){ if(!ws&&!we) return ""; const s=fmtDate(ws), e=fmtDate(we);
+  return (s?s.day+" "+s.mo:"?")+" – "+(e?e.day+" "+e.mo:"?"); }
+/* Buddhist-era dd/mm/yy(yy) */
+function beDate(s, full){ if(!s) return ""; const d=new Date(s+"T00:00:00"); if(isNaN(d)) return "";
+  const dd=String(d.getDate()).padStart(2,"0"), mm=String(d.getMonth()+1).padStart(2,"0"), by=d.getFullYear()+543;
+  return dd+"/"+mm+"/"+(full?by:String(by).slice(-2)); }
+
+/* ---------- storage ---------- */
+const KEY = "ilp69_reports_v1";
+function readStore(){
+  let d; try{ d=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){ d=null; }
+  if(!d||typeof d!=="object") d={};
+  if(!Array.isArray(d.weekly)) d.weekly=[];
+  if(!Array.isArray(d.progress)) d.progress=[];
+  return d;
+}
+function writeStore(){ localStorage.setItem(KEY, JSON.stringify(STORE)); }
+let STORE = readStore();
+
+/* ---------- factory ---------- */
+function newWeekly(){
+  const prev = STORE.weekly[0]||{};
+  return { id:uid(), no_id:prev.no_id||"", cohort:prev.cohort||"69", il_coach:prev.il_coach||"", staff_coach:prev.staff_coach||"",
+    nickname:prev.nickname||"", name:prev.name||"", week_label:"", week_start:"", week_end:"", answers:{}, created_at:nowISO() };
+}
+function newProgress(){
+  const prev = STORE.progress[0]||{};
+  return { id:uid(), no_id:prev.no_id||"", cohort:prev.cohort||"69", il_coach:prev.il_coach||"", staff_coach:prev.staff_coach||"",
+    nickname:prev.nickname||"", name:prev.name||"", week_label:"", period_start:"", period_end:"",
+    goal_guest:25, goal_reg:12, total_guests:0, total_reg:0, assist_count:0, home_intro:0,
+    guests:[], regs:[], calls:[], created_at:nowISO() };
+}
+
+/* ---------- app state ---------- */
+let TAB = "weekly";
+let SELECTED = { weekly:null, progress:null };
+
+function list(){ return TAB==="weekly"?STORE.weekly:STORE.progress; }
+function current(){ const id=SELECTED[TAB]; return list().find(x=>x.id===id)||null; }
+
+/* ---------- persistence (debounced) ---------- */
+let saveTimer=null;
+function persist(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{ writeStore(); flashSaved(); }, 300);
+}
+function flashSaved(){ const f=document.getElementById("saveflag"); if(f){ f.classList.add("show"); setTimeout(()=>f.classList.remove("show"),1200); } }
+function touch(rec){ rec.updated_at=nowISO(); }
+
+/* ---------- toast ---------- */
+let toastTimer=null;
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2200); }
+
+/* ============================================================
+   RENDER — tabs, sidebar
+   ============================================================ */
+function renderTabs(){
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===TAB?"true":"false"));
+  document.getElementById("pill-weekly").textContent = STORE.weekly.length;
+  document.getElementById("pill-progress").textContent = STORE.progress.length;
+  document.getElementById("side-title").textContent = TAB==="weekly" ? "รายงานทบทวน" : "รายงานผลลัพธ์";
+}
+function reportTitle(rec){
+  if(TAB==="weekly"){
+    const r=wkRange(rec.week_start,rec.week_end);
+    return rec.week_label || (r||"(สัปดาห์ใหม่)");
+  } else {
+    const r=(rec.period_start||rec.period_end)?wkRange(rec.period_start,rec.period_end):"";
+    return rec.week_label || (r||"(ช่วงใหม่)");
+  }
+}
+function reportSub(rec){
+  const who=[rec.nickname,rec.name].filter(Boolean).join(" · ")||"ยังไม่ระบุชื่อ";
+  if(TAB==="weekly") return who + (wkRange(rec.week_start,rec.week_end)?(" · "+wkRange(rec.week_start,rec.week_end)):"");
+  const r=(rec.period_start||rec.period_end)?wkRange(rec.period_start,rec.period_end):"";
+  return who + (r?(" · "+r):"");
+}
+function renderSidebar(){
+  const wrap=document.getElementById("rlist");
+  const items=list().slice().sort((a,b)=>((b.updated_at||b.created_at||"")+"").localeCompare((a.updated_at||a.created_at||"")+""));
+  if(items.length===0){ wrap.innerHTML='<div class="empty">ยังไม่มีรายงาน<br>กด “สร้างรายงานใหม่” เพื่อเริ่ม</div>'; return; }
+  wrap.innerHTML="";
+  items.forEach(rec=>{
+    const el=document.createElement("div");
+    el.className="ritem"+(rec.id===SELECTED[TAB]?" sel":"");
+    el.innerHTML='<div class="t">'+esc(reportTitle(rec))+'</div><div class="s">'+esc(reportSub(rec))+'</div>';
+    el.onclick=()=>{ SELECTED[TAB]=rec.id; renderAll(); };
+    wrap.appendChild(el);
+  });
+}
+
+/* ============================================================
+   EDITOR
+   ============================================================ */
+function fieldInput(label, value, oninput, opts){
+  opts=opts||{};
+  const div=document.createElement("div"); div.className="field";
+  const lab=document.createElement("label"); lab.innerHTML=label; div.appendChild(lab);
+  const inp=document.createElement("input");
+  inp.className="inp"; inp.type=opts.type||"text"; inp.value=value==null?"":value;
+  if(opts.placeholder) inp.placeholder=opts.placeholder;
+  if(opts.min!=null) inp.min=opts.min;
+  inp.addEventListener("input",()=>oninput(inp.value));
+  div.appendChild(inp);
+  return div;
+}
+function fieldTextarea(labelHTML, value, oninput){
+  const div=document.createElement("div"); div.className="field";
+  const lab=document.createElement("label"); lab.innerHTML=labelHTML; div.appendChild(lab);
+  const ta=document.createElement("textarea"); ta.className="ta"; ta.value=value==null?"":value;
+  ta.addEventListener("input",()=>oninput(ta.value));
+  div.appendChild(ta);
+  return div;
+}
+
+function renderEditor(){
+  const host=document.getElementById("editor");
+  host.innerHTML="";
+  const rec=current();
+  if(!rec){
+    const p=document.createElement("div"); p.className="panel";
+    p.innerHTML='<div class="empty" style="padding:40px 10px">เลือกรายงานจากด้านซ้าย หรือกด “สร้างรายงานใหม่” เพื่อเริ่มกรอก</div>';
+    host.appendChild(p);
+    return;
+  }
+  if(TAB==="weekly") renderWeeklyEditor(host, rec);
+  else renderProgressEditor(host, rec);
+}
+
+/* -------- shared header bar with actions -------- */
+function editorHeader(host, rec, titleTH, subTH){
+  const panel=document.createElement("div"); panel.className="panel";
+  const h=document.createElement("div"); h.className="panel-h";
+  h.innerHTML='<div><h2>'+esc(titleTH)+'</h2><p>'+esc(subTH)+'</p></div>';
+  const actions=document.createElement("div"); actions.className="panel-actions";
+  actions.innerHTML='<span class="saveflag" id="saveflag">✓ บันทึกแล้ว</span>';
+  const bReport=document.createElement("button"); bReport.className="btn btn-amber btn-sm"; bReport.textContent="📄 สร้าง/พิมพ์รายงาน";
+  bReport.onclick=()=>openReport(rec);
+  const bDel=document.createElement("button"); bDel.className="btn btn-danger btn-sm"; bDel.textContent="ลบรายงานนี้";
+  bDel.onclick=()=>{ if(confirm("ลบรายงานนี้? (กู้คืนไม่ได้)")) deleteCurrent(); };
+  actions.appendChild(bReport); actions.appendChild(bDel);
+  h.appendChild(actions);
+  panel.appendChild(h);
+  host.appendChild(panel);
+  return panel;
+}
+
+/* -------- WEEKLY editor -------- */
+function renderWeeklyEditor(host, rec){
+  const panel=editorHeader(host, rec, "รายงานทบทวนประจำสัปดาห์", "กรอกแล้วบันทึกอัตโนมัติ · กด “สร้าง/พิมพ์รายงาน” เพื่อออกฟอร์ม");
+  rec.answers=rec.answers||{};
+
+  // header grid
+  const gh=document.createElement("div"); gh.className="grid-head"; gh.style.marginTop="6px";
+  WK_HEAD.forEach(hf=>{
+    gh.appendChild(fieldInput(esc(hf.label), rec[hf.k], v=>{ rec[hf.k]=v; touch(rec); persist(); renderSidebar(); }));
+  });
+  panel.appendChild(gh);
+
+  const g2=document.createElement("div"); g2.className="three"; g2.style.marginTop="12px";
+  g2.appendChild(fieldInput('ชื่อสัปดาห์ (Week ending) <span class="en">— เช่น คลาสรูม 2</span>', rec.week_label, v=>{ rec.week_label=v; touch(rec); persist(); renderSidebar(); }, {placeholder:"เช่น คลาสรูม 2"}));
+  g2.appendChild(fieldInput('วันที่เริ่มสัปดาห์', rec.week_start, v=>{ rec.week_start=v; touch(rec); persist(); renderSidebar(); }, {type:"date"}));
+  g2.appendChild(fieldInput('วันสิ้นสุดสัปดาห์', rec.week_end, v=>{ rec.week_end=v; touch(rec); persist(); renderSidebar(); }, {type:"date"}));
+  panel.appendChild(g2);
+
+  const cols=document.createElement("div"); cols.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px";
+  cols.className="wk-editor-cols";
+
+  // past column
+  const left=document.createElement("div");
+  left.innerHTML='<div class="eyebrow" style="margin-bottom:8px">สำหรับสัปดาห์ที่ผ่านมา (Completion)</div>';
+  WK_PAST.forEach(q=> left.appendChild(qField(rec,q)));
+  const box=document.createElement("div"); box.className="inauth-box";
+  box.innerHTML='<div class="lead">'+esc(WK_INAUTH.lead.th)+' <span class="en">/ '+esc(WK_INAUTH.lead.en)+'</span></div>';
+  const leadTa=document.createElement("textarea"); leadTa.className="ta"; leadTa.style.marginBottom="8px"; leadTa.placeholder="สรุปสั้นๆ (ถ้ามี)";
+  leadTa.value=rec.answers.inauth||""; leadTa.addEventListener("input",()=>{ rec.answers.inauth=leadTa.value; touch(rec); persist(); });
+  box.appendChild(leadTa);
+  WK_INAUTH.subs.forEach(q=> box.appendChild(qField(rec,q)));
+  left.appendChild(box);
+
+  // ahead column
+  const right=document.createElement("div");
+  right.innerHTML='<div class="eyebrow" style="margin-bottom:8px">สำหรับสัปดาห์หน้า (Creation)</div>';
+  WK_AHEAD.forEach(q=> right.appendChild(qField(rec,q)));
+
+  cols.appendChild(left); cols.appendChild(right);
+  // responsive: single column on narrow
+  if(window.matchMedia("(max-width:760px)").matches) cols.style.gridTemplateColumns="1fr";
+  panel.appendChild(cols);
+}
+function qField(rec, q){
+  return fieldTextarea(esc(q.th)+' <span class="en">/ '+esc(q.en)+'</span>', rec.answers[q.k], v=>{ rec.answers[q.k]=v; touch(rec); persist(); });
+}
+
+/* -------- PROGRESS editor -------- */
+function renderProgressEditor(host, rec){
+  const panel=editorHeader(host, rec, "รายงานผลลัพธ์ประจำสัปดาห์", "กรอกรายชื่อ/ตัวเลขเอง · บันทึกอัตโนมัติ · กด “สร้าง/พิมพ์รายงาน”");
+  rec.guests=rec.guests||[]; rec.regs=rec.regs||[]; rec.calls=rec.calls||[];
+
+  const g1=document.createElement("div"); g1.className="three"; g1.style.marginTop="6px";
+  g1.appendChild(fieldInput('ชื่อช่วงเวลา (WEEK) <span class="en">— เช่น คลาสรูม 2</span>', rec.week_label, v=>{ rec.week_label=v; touch(rec); persist(); renderSidebar(); }, {placeholder:"เช่น คลาสรูม 2"}));
+  g1.appendChild(fieldInput('วันที่เริ่ม', rec.period_start, v=>{ rec.period_start=v; touch(rec); persist(); renderSidebar(); }, {type:"date"}));
+  g1.appendChild(fieldInput('วันที่สิ้นสุด', rec.period_end, v=>{ rec.period_end=v; touch(rec); persist(); renderSidebar(); }, {type:"date"}));
+  panel.appendChild(g1);
+
+  const gh=document.createElement("div"); gh.className="grid-head"; gh.style.marginTop="12px";
+  PROG_HEAD.forEach(hf=> gh.appendChild(fieldInput(esc(hf.label), rec[hf.k], v=>{ rec[hf.k]=v; touch(rec); persist(); renderSidebar(); })));
+  panel.appendChild(gh);
+
+  // ===== I) Guests =====
+  panel.appendChild(subH("I) จำนวนแขกรับเชิญที่คุณพามาในงานแลนด์มาร์ค (Guests brought to Landmark events)"));
+  panel.appendChild(guestTable(rec));
+
+  // ===== II) Registrations =====
+  panel.appendChild(subH("II) รายชื่อการลงทะเบียนแลนด์มาร์คฟอรั่ม (Landmark Forum registrations)"));
+  panel.appendChild(regTable(rec));
+
+  // ===== Call Out / Assisting =====
+  panel.appendChild(subH("Assisting Completed / จำนวนครั้งที่มาแอ๊สซิสท์ (Call Out)"));
+  panel.appendChild(callTable(rec));
+
+  // ===== totals / goals =====
+  panel.appendChild(subH("ยอดรวม & เป้าหมาย (Totals & Goals)"));
+  const strip=document.createElement("div"); strip.className="stat-strip";
+  strip.innerHTML='<div>แขกที่กรอก: <b>'+rec.guests.length+'</b></div>'+
+                  '<div>ลงทะเบียนที่กรอก: <b>'+rec.regs.length+'</b></div>'+
+                  '<div>Call Out ที่กรอก: <b>'+rec.calls.length+'</b></div>';
+  panel.appendChild(strip);
+  const gt=document.createElement("div"); gt.className="three"; gt.style.marginTop="12px";
+  gt.appendChild(numField('รวมจำนวนแขก (Total Guests)', rec, "total_guests"));
+  gt.appendChild(numField('เป้าหมายจำนวนแขก', rec, "goal_guest"));
+  gt.appendChild(numField('รวมลงทะเบียน (Total Reg.)', rec, "total_reg"));
+  panel.appendChild(gt);
+  const gt2=document.createElement("div"); gt2.className="three"; gt2.style.marginTop="12px";
+  gt2.appendChild(numField('เป้าหมายลงทะเบียน', rec, "goal_reg"));
+  gt2.appendChild(numField('จำนวนครั้งแอ๊สซิสท์ (of 26)', rec, "assist_count"));
+  gt2.appendChild(numField('จำนวนโฮมอินโทรที่เกิด (4 เกสท์ขึ้นไป)', rec, "home_intro"));
+  panel.appendChild(gt2);
+
+  const hint=document.createElement("p"); hint.className="empty"; hint.style.textAlign="left"; hint.style.padding="10px 2px 0";
+  hint.textContent="* กด “ปุ่มเติมจากรายชื่อ” ด้านล่างเพื่อให้ระบบนับยอดรวมจากรายชื่อที่กรอกให้อัตโนมัติ (แก้ทับได้)";
+  panel.appendChild(hint);
+  const autoBtn=document.createElement("button"); autoBtn.className="btn btn-sm"; autoBtn.textContent="↺ เติมยอดรวมจากรายชื่อที่กรอก";
+  autoBtn.style.marginTop="6px";
+  autoBtn.onclick=()=>{ rec.total_guests=rec.guests.length; rec.total_reg=rec.regs.length; rec.assist_count=rec.calls.length; touch(rec); persist(); renderEditor(); toast("เติมยอดรวมจากรายชื่อแล้ว"); };
+  panel.appendChild(autoBtn);
+}
+function subH(txt){ const d=document.createElement("div"); d.className="sub-h"; d.textContent=txt; return d; }
+function numField(label, rec, k){
+  return fieldInput(esc(label), rec[k], v=>{ const n=v===""?0:parseInt(v,10); rec[k]=isNaN(n)?0:n; touch(rec); persist(); }, {type:"number", min:0});
+}
+
+/* dynamic tables */
+function guestTable(rec){
+  const wrap=document.createElement("div");
+  const tbl=document.createElement("table"); tbl.className="rowtbl";
+  tbl.innerHTML='<thead><tr><th class="num">#</th><th>ชื่อแขก (Name of Guest)</th><th style="width:120px">แหล่งที่มา</th><th style="width:150px">วันที่ของงาน</th><th style="width:40px"></th></tr></thead>';
+  const tb=document.createElement("tbody");
+  rec.guests.forEach((row,i)=>{
+    const tr=document.createElement("tr");
+    tr.appendChild(td('<div class="num">'+(i+1)+'</div>'));
+    tr.appendChild(tdInput(row.name, v=>{ row.name=v; touch(rec); persist(); }, "ชื่อแขก"));
+    tr.appendChild(tdSelect(row.src, GUEST_SRC, v=>{ row.src=v; touch(rec); persist(); }));
+    tr.appendChild(tdInput(row.date, v=>{ row.date=v; touch(rec); persist(); }, "", "date"));
+    tr.appendChild(tdDel(()=>{ rec.guests.splice(i,1); touch(rec); persist(); renderEditor(); }));
+    tb.appendChild(tr);
+  });
+  tbl.appendChild(tb); wrap.appendChild(tbl);
+  const add=document.createElement("button"); add.className="btn btn-sm addrow"; add.textContent="＋ เพิ่มแขก";
+  add.onclick=()=>{ rec.guests.push({name:"",src:"HI",date:""}); touch(rec); persist(); renderEditor(); };
+  wrap.appendChild(add);
+  return wrap;
+}
+function regTable(rec){
+  const wrap=document.createElement("div");
+  const tbl=document.createElement("table"); tbl.className="rowtbl";
+  tbl.innerHTML='<thead><tr><th class="num">#</th><th>ชื่อผู้ลงทะเบียน</th><th style="width:130px">แหล่งที่มา</th><th style="width:140px">วันที่ลงทะเบียน</th><th style="width:110px">Corp./Pkg.</th><th style="width:40px"></th></tr></thead>';
+  const tb=document.createElement("tbody");
+  rec.regs.forEach((row,i)=>{
+    const tr=document.createElement("tr");
+    tr.appendChild(td('<div class="num">'+(i+1)+'</div>'));
+    tr.appendChild(tdInput(row.name, v=>{ row.name=v; touch(rec); persist(); }, "ชื่อผู้ลงทะเบียน"));
+    tr.appendChild(tdSelect(row.src, SC, v=>{ row.src=v; touch(rec); persist(); }));
+    tr.appendChild(tdInput(row.date, v=>{ row.date=v; touch(rec); persist(); }, "", "date"));
+    tr.appendChild(tdInput(row.corp, v=>{ row.corp=v; touch(rec); persist(); }, "-"));
+    tr.appendChild(tdDel(()=>{ rec.regs.splice(i,1); touch(rec); persist(); renderEditor(); }));
+    tb.appendChild(tr);
+  });
+  tbl.appendChild(tb); wrap.appendChild(tbl);
+  const add=document.createElement("button"); add.className="btn btn-sm addrow"; add.textContent="＋ เพิ่มการลงทะเบียน";
+  add.onclick=()=>{ rec.regs.push({name:"",src:"HI",date:"",corp:""}); touch(rec); persist(); renderEditor(); };
+  wrap.appendChild(add);
+  return wrap;
+}
+function callTable(rec){
+  const wrap=document.createElement("div");
+  const tbl=document.createElement("table"); tbl.className="rowtbl";
+  tbl.innerHTML='<thead><tr><th class="num">#</th><th style="width:80px">No.</th><th style="width:170px">วันที่</th><th>เวลา</th><th style="width:40px"></th></tr></thead>';
+  const tb=document.createElement("tbody");
+  rec.calls.forEach((row,i)=>{
+    const tr=document.createElement("tr");
+    tr.appendChild(td('<div class="num">'+(i+1)+'</div>'));
+    tr.appendChild(tdInput(row.no, v=>{ row.no=v; touch(rec); persist(); }, "เช่น 1"));
+    tr.appendChild(tdInput(row.date, v=>{ row.date=v; touch(rec); persist(); }, "", "date"));
+    tr.appendChild(tdInput(row.time, v=>{ row.time=v; touch(rec); persist(); }, "เช่น 19.00-21.00"));
+    tr.appendChild(tdDel(()=>{ rec.calls.splice(i,1); touch(rec); persist(); renderEditor(); }));
+    tb.appendChild(tr);
+  });
+  tbl.appendChild(tb); wrap.appendChild(tbl);
+  const add=document.createElement("button"); add.className="btn btn-sm addrow"; add.textContent="＋ เพิ่ม Call Out";
+  add.onclick=()=>{ rec.calls.push({no:"",date:"",time:""}); touch(rec); persist(); renderEditor(); };
+  wrap.appendChild(add);
+  return wrap;
+}
+function td(html){ const c=document.createElement("td"); c.innerHTML=html; return c; }
+function tdInput(val, oninput, ph, type){
+  const c=document.createElement("td"); const i=document.createElement("input");
+  i.className="inp"; i.type=type||"text"; i.value=val==null?"":val; if(ph) i.placeholder=ph;
+  i.addEventListener("input",()=>oninput(i.value)); c.appendChild(i); return c;
+}
+function tdSelect(val, opts, onchange){
+  const c=document.createElement("td"); const s=document.createElement("select"); s.className="sel";
+  opts.forEach(o=>{ const op=document.createElement("option"); op.value=o; op.textContent=o; if(o===val) op.selected=true; s.appendChild(op); });
+  s.addEventListener("change",()=>onchange(s.value)); c.appendChild(s); return c;
+}
+function tdDel(onclick){ const c=document.createElement("td"); const b=document.createElement("button"); b.className="delrow"; b.textContent="✕"; b.title="ลบแถว"; b.onclick=onclick; c.appendChild(b); return c; }
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function createNew(){
+  const rec = TAB==="weekly" ? newWeekly() : newProgress();
+  list().unshift(rec);
+  SELECTED[TAB]=rec.id;
+  writeStore(); renderAll();
+  toast(TAB==="weekly" ? "สร้างรายงานทบทวนใหม่แล้ว" : "สร้างรายงานผลลัพธ์ใหม่แล้ว");
+}
+function deleteCurrent(){
+  const arr=list(); const i=arr.findIndex(x=>x.id===SELECTED[TAB]);
+  if(i>=0) arr.splice(i,1);
+  SELECTED[TAB]= arr[0]?arr[0].id:null;
+  writeStore(); renderAll(); toast("ลบแล้ว");
+}
+function clearAll(){
+  if(!confirm("ล้างข้อมูลรายงานทั้งหมด (ทั้งทบทวน + ผลลัพธ์) ออกจากเครื่องนี้?\nการกระทำนี้กู้คืนไม่ได้")) return;
+  if(!confirm("ยืนยันอีกครั้ง — ลบข้อมูลทั้งหมดจริงหรือไม่?")) return;
+  localStorage.removeItem(KEY);
+  STORE={weekly:[],progress:[]};
+  SELECTED={weekly:null,progress:null};
+  renderAll(); toast("ล้างข้อมูลทั้งหมดแล้ว");
+}
+
+/* ============================================================
+   REPORT OVERLAY (formatted / printable)
+   ============================================================ */
+function ink(v){ return (v||v===0)&&v!==""?'<span class="ink">'+esc(v)+'</span>':'&nbsp;'; }
+
+function weeklyReportHTML(rec){
+  const a=rec.answers||{};
+  const range=wkRange(rec.week_start,rec.week_end);
+  const past = WK_PAST.map(q=>'<div class="wk-q"><div class="ql">'+esc(q.en)+' <span style="color:#888;font-weight:400">/ '+esc(q.th)+'</span></div><div class="qa">'+esc(a[q.k]||" ")+'</div></div>').join("");
+  const subs = WK_INAUTH.subs.map(q=>'<div style="margin-top:5px;border-top:1px dotted #ccc;padding-top:3px"><div style="font-size:10.5px;color:#333">'+esc(q.en)+' <span style="color:#999">/ '+esc(q.th)+'</span></div><div class="qa">'+esc(a[q.k]||" ")+'</div></div>').join("");
+  const ahead = WK_AHEAD.map(q=>'<div class="wk-q"><div class="ql">'+esc(q.en)+' <span style="color:#888;font-weight:400">/ '+esc(q.th)+'</span></div><div class="qa">'+esc(a[q.k]||" ")+'</div></div>').join("");
+  return ''+
+  '<div id="rptEl" class="rpt" style="width:980px">'+
+    '<div class="corner">ILP Assisting</div>'+
+    '<div class="rrow" style="align-items:flex-start">'+
+      '<span>NO เลขที่ '+ink(rec.no_id)+'</span><span>โปรแกรมภาวะผู้นำ รุ่น '+ink(rec.cohort)+'</span>'+
+      '<span style="flex:1;text-align:center;font-weight:700;font-size:15px">Landmark แลนด์มาร์ค</span>'+
+      '<span>IL COACH โค้ชไอแอล '+ink(rec.il_coach)+'</span><span>STAFF COACH โค้ชสตาฟ '+ink(rec.staff_coach)+'</span>'+
+    '</div>'+
+    '<div style="text-align:center;font-weight:700">Weekly Review / Preview Report : ภาพรวมประจำสัปดาห์ / รายงานทบทวน</div>'+
+    '<div style="text-align:center;font-size:10.5px;color:#555">To be completed and submitted before each classroom/weekend either in person, email or by fax by 7 pm. / ทำให้สมบูรณ์แบบและส่ง ก่อนคลาสรูม/วีคเอ็นด์แต่ละครั้ง ด้วยตัวคุณเอง อีเมล์ หรือทางแฟกซ์ ก่อน 19.00 น.</div>'+
+    '<div style="text-align:center;font-weight:700;text-decoration:underline;margin:2px 0 6px">COMPLETION / CREATION การสมบูรณ์แบบ / การสร้าง</div>'+
+    '<div class="rrow" style="border-top:1px solid #111;padding-top:5px">'+
+      '<span>Nickname / ชื่อเล่น '+ink(rec.nickname)+'</span><span>Name / ชื่อ '+ink(rec.name)+'</span>'+
+      '<span style="margin-left:auto">Week ending / วันสิ้นสุดของสัปดาห์ '+ink(rec.week_label)+' '+(range?ink("("+range+")"):"")+'</span>'+
+    '</div>'+
+    '<div class="wk-grid" style="margin-top:8px">'+
+      '<div class="wk-col"><div class="wk-colh">สำหรับสัปดาห์ที่ผ่านมา · For this week just past</div>'+
+        past+
+        '<div class="wk-q" style="background:#fafafa">'+
+          '<div class="ql" style="font-weight:700">'+esc(WK_INAUTH.lead.en)+' <span style="color:#888;font-weight:400">/ '+esc(WK_INAUTH.lead.th)+'</span></div>'+
+          '<div class="qa" style="margin-bottom:5px">'+esc(a.inauth||" ")+'</div>'+
+          subs+
+        '</div>'+
+      '</div>'+
+      '<div class="wk-col"><div class="wk-colh">สำหรับสัปดาห์หน้า · For the week ahead</div>'+ahead+'</div>'+
+    '</div>'+
+  '</div>';
+}
+
+function progressReportHTML(rec){
+  const range=(rec.period_start||rec.period_end)?("("+beDate(rec.period_start)+"-"+beDate(rec.period_end)+"/"+((new Date((rec.period_end||rec.period_start)+"T00:00:00").getFullYear())+543)+")"):"";
+  const weekTxt=[rec.week_label||"", range].filter(Boolean).join(" ");
+  const G=rec.guests||[], R=rec.regs||[], C=rec.calls||[];
+  const grows=Array.from({length:Math.max(15,G.length)},(_,i)=>G[i]||null);
+  const rrows=Array.from({length:Math.max(10,R.length)},(_,i)=>R[i]||null);
+  const wrows=Array.from({length:5},()=>null);
+  const tick=(row,c)=>{ if(!row) return ""; return row.src===c?"/":""; };
+
+  const guestBody = grows.map((r,i)=>'<tr><td style="text-align:center">'+(i+1)+'</td><td>'+(r?'<span class="ink">'+esc(r.name||"-")+' ('+esc(r.src||"")+')</span>':'&nbsp;')+'</td><td style="text-align:center">'+(r?ink(beDate(r.date)):'&nbsp;')+'</td></tr>').join("");
+  const regBody = rrows.map((r,i)=>'<tr><td style="text-align:center">'+(i+1)+'</td><td>'+(r?ink(r.name):'&nbsp;')+'</td><td style="text-align:center">'+(r?ink(beDate(r.date)):'&nbsp;')+'</td>'+SC.map(c=>'<td class="src"><span class="ink" style="font-weight:800">'+esc(tick(r,c))+'</span></td>').join("")+'<td>'+(r&&r.corp?ink(r.corp):'&nbsp;')+'</td></tr>').join("");
+  const wBody = wrows.map((r,i)=>'<tr><td style="text-align:center">'+(i+1)+'</td><td>&nbsp;</td></tr>').join("");
+  const cList = C.length?C:[null,null,null];
+  const cBody = cList.map((r,i)=>'<tr><td style="text-align:center">'+(r?ink(r.no):'&nbsp;')+'</td><td style="text-align:center">'+(r?ink(beDate(r.date,true)):'&nbsp;')+'</td><td style="text-align:center">'+(r?ink(r.time):'&nbsp;')+'</td></tr>').join("");
+  const gg=rec.goal_guest!=null?rec.goal_guest:25, gr=rec.goal_reg!=null?rec.goal_reg:12;
+
+  return ''+
+  '<div id="rptEl" class="pg" style="width:1120px">'+
+    '<div style="display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:11.5px">'+
+      '<span>NO เลขที่ <b>'+ink(rec.no_id)+'</b></span><span style="margin-left:8px">โปรแกรมภาวะผู้นำ รุ่น <b>'+ink(rec.cohort)+'</b></span>'+
+      '<span style="flex:1;text-align:center;font-weight:700;font-size:13px;text-decoration:underline">Landmark แลนด์มาร์ค</span>'+
+      '<span>IL COACH โค้ชไอแอล <b>'+ink(rec.il_coach)+'</b></span><span style="margin-left:8px">STAFF COACH โค้ชสตาฟ <b>'+ink(rec.staff_coach)+'</b></span>'+
+    '</div>'+
+    '<div style="text-align:center;font-weight:700;margin-top:2px">THE INTRODUCTION LEADERS PROGRAM PROGRESS RESULTS / ผลลัพธ์ที่คืบหน้าของโปรแกรมภาวะผู้นำ</div>'+
+    '<div style="font-size:10.5px;color:#444;margin-top:3px">To be completed and submitted before each classroom/weekend either in person, email or by fax.<br>ทำให้สมบูรณ์แบบและส่ง ก่อนคลาสรูม/วีคเอ็นด์แต่ละครั้ง ด้วยตัวคุณเอง อีเมล์ หรือทางแฟกซ์</div>'+
+    '<div style="display:flex;gap:24px;margin-top:5px;padding-bottom:6px;border-bottom:1px solid #111;font-size:11.5px">'+
+      '<span>NICKNAME ชื่อเล่น <b>'+ink(rec.nickname)+'</b></span><span>NAME ชื่อ <b>'+ink(rec.name)+'</b></span>'+
+      '<span style="margin-left:auto">WEEK สัปดาห์ <b>'+ink(weekTxt)+'</b></span>'+
+    '</div>'+
+    '<div style="display:flex;gap:12px;margin-top:8px;align-items:flex-start">'+
+      '<div style="width:360px">'+
+        '<div style="font-weight:700;font-size:11px">I ) NUMBER OF GUESTS BROUGHT TO LANDMARK EVENTS:</div>'+
+        '<div style="font-size:10.5px;color:#444;margin-bottom:4px">จำนวนของแขกรับเชิญที่คุณเชิญมาในงานต่างๆ ของแลนด์มาร์ค</div>'+
+        '<table class="pgtbl"><thead><tr><th style="width:18px">#</th><th>Name of Guests<div style="font-weight:400;font-size:9.5px">ชื่อของแขกรับเชิญ</div></th><th style="width:88px">Date of Event<div style="font-weight:400;font-size:9.5px">วันที่ของงาน</div></th></tr></thead>'+
+          '<tbody>'+guestBody+
+            '<tr class="tot"><td colspan="2">Total Guests / รวมจำนวนแขก</td><td style="text-align:center"><b class="ink">'+esc(rec.total_guests||0)+'/'+esc(gg)+'</b></td></tr>'+
+            '<tr class="tot"><td colspan="2">Total Registration / รวมลงทะเบียน</td><td style="text-align:center"><b class="ink">'+esc(rec.total_reg||0)+'/'+esc(gr)+'</b></td></tr>'+
+          '</tbody></table>'+
+      '</div>'+
+      '<div style="flex:1">'+
+        '<div style="font-weight:700;font-size:11px">II) NUMBER OF LANDMARK FORUM REGISTRATIONS COMPLETED / REGISTRATION EFFECTIVENESS:</div>'+
+        '<div style="font-size:10.5px;color:#444;margin-bottom:4px">จำนวนของการลงทะเบียนแลนด์มาร์คฟอรั่มที่สมบูรณ์ / ประสิทธิผลการลงทะเบียน</div>'+
+        '<table class="pgtbl"><thead>'+
+          '<tr><th rowspan="2" style="width:18px">#</th><th rowspan="2">Name of Registration<div style="font-weight:400;font-size:9.5px">ชื่อของผู้ลงทะเบียน</div></th><th rowspan="2" style="width:78px">Date of Reg.<div style="font-weight:400;font-size:9.5px">วันที่ลงทะเบียน</div></th><th colspan="6">Registration Source / แหล่งที่มาของการลงทะเบียน</th><th rowspan="2" style="width:46px">Corp./Pkg.</th></tr>'+
+          '<tr>'+SC.map(c=>'<th style="width:30px;font-size:9.5px">'+esc(c)+'</th>').join("")+'</tr></thead>'+
+          '<tbody>'+regBody+'</tbody></table>'+
+        '<div style="display:flex;gap:10px;margin-top:8px;align-items:flex-start">'+
+          '<div style="flex:1">'+
+            '<table class="pgtbl"><thead><tr><th style="width:18px">#</th><th>Withdrawn / ถอนการลงทะเบียน</th></tr></thead><tbody>'+wBody+'</tbody></table>'+
+          '</div>'+
+          '<div style="width:330px">'+
+            '<table class="pgtbl"><thead><tr><th colspan="3">Assisting Completed / จำนวนครั้งที่มาแอ๊สซิสท์แล้ว &nbsp; <span class="ink" style="font-weight:800">'+esc(rec.assist_count||0)+'</span> of 26</th></tr>'+
+              '<tr><th style="width:34px">No.</th><th>Date วันที่</th><th>Time เวลา</th></tr></thead><tbody>'+cBody+'</tbody></table>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div style="font-size:9.5px;color:#444;margin-top:8px;text-align:center">ES (PER) = อีฟนิ่งเซสชั่น (เกสท์เป็นคนในชีวิต), ES (OTH) = อีฟนิ่งเซสชั่น (เกสท์คนอื่น), CI = อินโทรในเซ็นเตอร์, HI = โฮมอินโทร · Per = ลงทะเบียนส่วนตัว, Call Out = ลงทะเบียนส่วนตัวทางโทรศัพท์, CWC = โทรศัพท์ลงทะเบียนจากการ์ด</div>'+
+    '<div style="display:flex;justify-content:space-between;margin-top:4px;font-size:11px;font-weight:700">'+
+      '<span>** จำนวนโฮมอินโทรที่เกิด (4 เกสท์ขึ้นไป) รวม <span class="ink" style="font-size:13px">'+esc(rec.home_intro||0)+'</span> ครั้ง **</span>'+
+      '<span style="font-weight:400;font-size:10px">** Number of Home Intro that occurred (at least 4 guests showed up) total '+esc(rec.home_intro||0)+' **</span>'+
+    '</div>'+
+  '</div>';
+}
+
+function openReport(rec){
+  const isWeekly = TAB==="weekly";
+  const inner = isWeekly ? weeklyReportHTML(rec) : progressReportHTML(rec);
+  const titleTH = isWeekly ? "รายงานทบทวนประจำสัปดาห์" : "รายงานผลลัพธ์ (Progress Results)";
+  const sub = [rec.nickname,rec.name].filter(Boolean).join(" · ") || rec.week_label || "—";
+  const maxW = isWeekly ? 1040 : 1180;
+
+  const ov=document.getElementById("overlay");
+  ov.innerHTML=
+    '<div class="scrim" id="scrim">'+
+      '<div class="modal" style="max-width:'+maxW+'px">'+
+        '<div class="modal-h">'+
+          '<div><h3>'+esc(titleTH)+'</h3><p>'+esc(sub)+'</p></div>'+
+          '<button class="xbtn" id="rpt-x">✕</button>'+
+        '</div>'+
+        '<div class="modal-b rpt-wrap"><div id="printroot-live">'+inner+'</div></div>'+
+        '<div class="modal-f">'+
+          '<button class="btn" id="rpt-close">ปิด</button>'+
+          '<button class="btn" id="rpt-print">🖨 พิมพ์ฟอร์ม</button>'+
+          '<button class="btn btn-primary" id="rpt-png">⬇ ดาวน์โหลดรูป (PNG)</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+
+  // mirror into #printroot for print (visibility-based print CSS)
+  document.getElementById("printroot").innerHTML=inner;
+
+  const close=()=>{ ov.innerHTML=""; document.getElementById("printroot").innerHTML=""; };
+  document.getElementById("scrim").addEventListener("mousedown",e=>{ if(e.target.id==="scrim") close(); });
+  document.getElementById("rpt-x").onclick=close;
+  document.getElementById("rpt-close").onclick=close;
+  document.getElementById("rpt-print").onclick=()=>window.print();
+  document.getElementById("rpt-png").onclick=()=>downloadPNG(rec, isWeekly);
+}
+
+async function downloadPNG(rec, isWeekly){
+  const el=document.querySelector("#printroot-live #rptEl");
+  if(!el){ window.print(); return; }
+  const fn=((isWeekly?"weekly-":"progress-")+((rec.nickname||rec.name||rec.host_name||"")+"-"+((isWeekly?rec.week_end:rec.period_end)||"")).trim()).replace(/\s+/g,"") || "report";
+  if(typeof html2canvas==="undefined"){ toast("โหลด html2canvas ไม่ได้ (ออฟไลน์) — ใช้ปุ่มพิมพ์แทน"); window.print(); return; }
+  try{
+    const canvas=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false});
+    const a=document.createElement("a"); a.href=canvas.toDataURL("image/png"); a.download=fn+".png"; a.click();
+    toast("ดาวน์โหลดรูปแล้ว");
+  }catch(e){ toast("ดาวน์โหลดรูปไม่สำเร็จ: "+(e.message||e)); }
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+function renderAll(){ renderTabs(); renderSidebar(); renderEditor(); }
+
+document.querySelectorAll(".tab").forEach(b=> b.addEventListener("click",()=>{ TAB=b.dataset.tab; renderAll(); }));
+document.getElementById("btn-new").addEventListener("click", createNew);
+document.getElementById("btn-clear").addEventListener("click", clearAll);
+window.addEventListener("beforeunload", ()=>{ clearTimeout(saveTimer); writeStore(); });
+
+// auto-select first item per tab if any
+if(STORE.weekly[0]) SELECTED.weekly=STORE.weekly[0].id;
+if(STORE.progress[0]) SELECTED.progress=STORE.progress[0].id;
+
+renderAll();
+</script>
+</body>
+</html>
