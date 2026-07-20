@@ -753,7 +753,18 @@ async function downloadPNG(rec, isWeekly){
   if(typeof html2canvas==="undefined"){ toast("โหลด html2canvas ไม่ได้ (ออฟไลน์) — ใช้ปุ่มพิมพ์แทน"); window.print(); return; }
   try{
     const canvas=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false});
-    const a=document.createElement("a"); a.href=canvas.toDataURL("image/png"); a.download=fn+".png"; a.click();
+    const blob=await new Promise(res=>canvas.toBlob(res,"image/png"));
+    if(!blob) throw new Error("สร้างรูปไม่สำเร็จ");
+    const file=new File([blob],fn+".png",{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{
+        await navigator.share({files:[file]});
+        toast("แชร์รูปแล้ว — เลือก “บันทึกรูปภาพ” เพื่อเก็บลงแอปรูปภาพ");
+        return;
+      }catch(e){ if(e && e.name==="AbortError") return; /* ผู้ใช้ยกเลิก */ }
+    }
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=fn+".png"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),10000);
     toast("ดาวน์โหลดรูปแล้ว");
   }catch(e){ toast("ดาวน์โหลดรูปไม่สำเร็จ: "+(e.message||e)); }
 }
